@@ -1,187 +1,454 @@
-<p align="center">
-  <img src="docs/illustrations/hero.svg" alt="Nepal 3D Portfolio — a stylised low-poly Kathmandu valley at dusk with the pagoda, roads, vehicles, airplane and hot-air balloon" width="100%" />
-</p>
+# FindU — Campus Lost & Found Management System
+
+**FindU** is a professional campus lost-and-found management system that connects students, staff, and desk administrators through a single secure platform. Report lost items, post found items, submit claims with proof verification, record handovers, and manage desk operations — all through a unified web application with no framework dependencies on the frontend.
+
+[![FindU](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://findu-kulraj.vercel.app/)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/express-5.x-green.svg)](https://expressjs.com/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Vercel](https://img.shields.io/badge/deployed%20on-vercel-black.svg)](https://vercel.com)
 
 ---
 
-# 🇳🇵 Nepal 3D Portfolio
+## Table of Contents
 
-> **An interactive 3D portfolio set in a stylised low-poly Kathmandu Valley.** Walk,
-> drive, ride, fly and parachute your way between landmarks that open your
-> **About — Skills — Projects — Contact — My Story** sections — a content-driven
-> alternative to scrolling-scroll-scrolling.
-
-<p align="center">
-  <a href="https://jeevannar16-web.github.io/Nepal-3d-portfolio/">
-    <img alt="Live demo" src="https://img.shields.io/website?down_color=dc2626&down_message=offline&up_color=7e14ff&up_message=Live%20demo&url=https%3A%2F%2Fjeevannar16-web.github.io%2FNepal-3d-portfolio%2F&style=for-the-badge" />
-  </a>
-  <img alt="React 19" src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
-  <img alt="Three.js" src="https://img.shields.io/badge/Three.js-r185-000000?style=for-the-badge&logo=three.js&logoColor=white" />
-  <img alt="Rapier physics" src="https://img.shields.io/badge/Rapier%20physics-4f46e5?style=for-the-badge" />
-  <img alt="Vite" src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
-</p>
-
-**▶ Try it live:** <https://jeevannar16-web.github.io/Nepal-3d-portfolio/> — works on desktop *and* mobile.
+- [About FindU](#about-findu)
+- [Features](#features)
+- [System Requirements](#system-requirements)
+- [Quick Start](#quick-start)
+- [Project Structure](#project-structure)
+- [API Reference](#api-reference)
+- [User Roles & Permissions](#user-roles--permissions)
+- [Workflow Guide](#workflow-guide)
+- [Configuration](#configuration)
+- [Security & Privacy](#security--privacy)
+- [Testing](#testing)
+- [Deployment](#deployment)
+- [Requirements Specification](#requirements-specification)
+- [Known Limitations](#known-limitations)
+- [Contributing](#contributing)
+- [License](#license)
 
 ---
 
-## ✨ Highlights
+## About FindU
 
-### 🗺️ Explore the valley, landmark by landmark
+FindU is a campus lost-and-found management system designed to replace fragmented notice boards, chat groups, and paper logs with a single searchable record. It enables students, staff, and desk administrators to report lost items, post found items, submit ownership claims with verification questions, record handovers, and manage desk operations — all through a unified web application.
 
-<p align="center">
-  <img src="docs/illustrations/explore.svg" alt="The five explorable landmarks — pagoda temple, city gate and stupa with their glow rings" width="640" />
-</p>
+**Key characteristics:**
+- **Guest-first design:** Browsing and reporting are open to everyone; no account required for public search or guest reporting
+- **Private verification:** Claimant answers are compared privately by staff; claimant details are never exposed publicly
+- **Verified handover:** An item is marked Returned only after a recorded handover — claim approval alone does not close a case
+- **Role-based access:** Clear separation between student, staff, and admin capabilities
+- **Audit trail:** All moderation actions, claim decisions, handovers, role changes, and settings updates are recorded with actor and timestamp
 
-A ~300×300 low-poly valley holds **five clickable landmarks** — a pagoda temple,
-Dharahara tower, city gate, mountain and stupa — loaded from real `.glb` models
-with blob shadows and glow rings. Click or tap any landmark to open its portfolio
-section; a halo highlights it on hover, and the minimap flies you anywhere on tap.
+---
 
-### 🚗 Drive, ride, fly — or bail out
+## Features
 
-<p align="center">
-  <img src="docs/illustrations/transport.svg" alt="The transport system — sports car, motorcycle, horse, airplane and hot-air balloon" width="640" />
-</p>
+### Core Features (Version 1)
 
-Start on foot as a soldier, then hop into a **sports car** (real powertrain:
-engine, RPM, automatic gearbox and gear selector), a **motorcycle**, a **horse**,
-one of **two flyable airplanes**, or a **hot-air balloon**. In the air, press
-**Z / Esc** to bail out and parachute down while the vehicle auto-lands itself.
+| Feature | Description | Status |
+|---------|-------------|--------|
+| **Report Lost Item** | Students report missing items with category, location, date, and optional photo | ✅ Implemented |
+| **Post Found Item** | Finders submit found items with optional verification question and answer | ✅ Implemented |
+| **Search & Browse** | Public browse by category, location, date range, and keyword | ✅ Implemented |
+| **Claim Item** | Claimants submit proof answers; staff review and approve/reject | ✅ Implemented |
+| **Record Handover** | Staff record physical handovers; admin approves pending handovers | ✅ Implemented |
+| **Item Archive** | Admin archives expired items per retention policy | ✅ Implemented |
+| **Settings Management** | Admin/Staff configure desk location, hours, contact, handover policy, etc. | ✅ Implemented |
+| **Audit Trail** | All moderation actions, claims, handovers, and settings changes are audited | ✅ Implemented |
 
-### 📱 Feels native on a phone
+### Portal Pages
 
-<p align="center">
-  <img src="docs/illustrations/mobile.svg" alt="Mobile controls — Run and Jump buttons, minimap, and right-side drag to look" width="640" />
-</p>
+| View | Audience | Purpose |
+|------|----------|---------|
+| **Home** | All | Search, browse, report item, view verified returns |
+| **Item Detail** | All | View item details, submit claims (if found), edit/delete own reports |
+| **Staff Desk** | Staff, Admin | Review claims, record handovers, manage items |
+| **Admin Panel** | Admin | Manage users, settings, audit logs, handover approvals |
 
-A single **Run** button (tap to sprint, tap again to stop) and a **Jump** button
-drive on-foot movement. Everything else — looking around, steering vehicles, and
-the camera orbit — is a right-side drag, with a live minimap in the corner. The
-camera settles back behind you on release so the rider always faces forward.
+---
 
-## 🌄 Feature list
+## System Requirements
 
-- **Cinematic intro** — an airplane arrival (taxi → takeoff → valley flyover →
-  landing) that auto-skips, with a variant chosen by your IP region.
-- **Live atmosphere** — real Kathmandu weather (rain, fog) and time of day
-  (day/dusk/night) fetched live and applied to the scene; overridable from Settings.
-- **Navigation** — WASD to drive, click-to-fly minimap, and a top bar that flies
-  the camera between sections with a travelling indicator.
-- **Scenery** — instanced trees, houses and prayer flags along the roads keep the
-  draw-call cost low while the valley feels alive.
-- **Sound** — procedural engine, horse-gait and airplane soundtracks, honk, and
-  UI clicks, all respecting the mute toggle.
-- **Persistent preferences** — sound, reduced graphics, camera sensitivity and
-  unlocked zones survive reloads via localStorage.
-- **Adaptive performance** — a GPU/RAM tier check drops to reduced graphics
-  (lower DPR, no bloom/SSAO, smaller shadows) on weak hardware; a WebGL
-  context-loss handler swaps to the 2D view instead of going blank.
-- **Responsive fallback** — low-end devices get a clean 2D page driven by the
-  same content file.
+- **Node.js:** Version 20 or newer
+- **Database:** Managed PostgreSQL (production); in-process PGlite for local development
+- **Storage:** Vercel Blob for production; memory storage for local development
+- **Email:** Optional — Resend or Brevo for guest claim verification and updates
 
-## 🎮 Controls
+---
 
-| Input | Action |
-| --- | --- |
-| **WASD / Arrow keys** | Move the current vehicle (car, bike, horse, plane, balloon, walk) |
-| **A / D (on foot)** | Turn — hold to rotate smoothly, tap for a precise nudge |
-| **E** | Board the nearest vehicle |
-| **Z / Esc** | Get out — in the airplane/balloon this bails you out under a parachute |
-| **Space** | Jump (on foot) |
-| **Shift / Shift+S (on foot)** | Sprint (hold) / sprint latch (toggle) |
-| **G / R** | Car: ignition / D–R gear selector |
-| **Q / E** | Airplane: bank left / right |
-| **Minimap** | Click a landmark to fly the camera to it |
-| **Nav menu** | Explore / Transport / Settings / About tabs |
-| **Landmark** | Open its portfolio panel |
-| **Touch (mobile)** | **Run** (tap to sprint, tap again to stop), **Jump**; drag the right side to look / steer |
+## Quick Start
 
-The top-right menu has four tabs: **Explore** (the portfolio sections),
-**Transport** (hop straight into any vehicle you've parked), **Settings** (sound,
-graphics, camera sensitivity, time of day, weather) and **About**.
+### 1. Clone the Repository
 
-## 🧠 Project structure
-
-```
-├─ .github/workflows/deploy.yml   # GitHub Pages CI (build + deploy on push)
-├─ public/
-│  ├─ models/                     # all .glb models (vehicles, landmarks, soldier…)
-│  ├─ data/                       # portfolio.json (content served at runtime)
-│  └─ hdr/                        # HDRI environment map
-├─ docs/illustrations/            # README artwork (SVG)
-├─ scripts/                       # asset build / sound / animation helpers
-├─ src/
-│  ├─ data.ts                     # ALL portfolio content + landmark layout (edit this)
-│  ├─ world.ts                    # road network polylines + seeded randomness
-│  ├─ components/
-│  │  ├─ Scene3D.tsx              # the 3D world: canvas, sky, physics, overlays
-│  │  ├─ Scene2D.tsx              # plain scrollable page (mobile / low-end)
-│  │  ├─ Player.tsx               # the sports car + powertrain physics
-│  │  ├─ WalkController.tsx       # on-foot soldier (walk/run/jump/crouch, boarding)
-│  │  ├─ BikeController.tsx       # motorcycle
-│  │  ├─ HorseController.tsx      # horse (gait-matched gallop)
-│  │  ├─ AirplaneController.tsx   # flyable airplane (airport + airstrip slots)
-│  │  ├─ HotAirBalloonController.tsx # balloon with seated rider
-│  │  ├─ ParachuteController.tsx  # bail-out parachute descent
-│  │  ├─ Soldier.tsx / Rider.tsx  # the avatar + seated-rider IK rig
-│  │  ├─ Landmarks.tsx / Landmark.tsx # landmark visuals + triggers
-│  │  └─ …                        # HUD, minimap, nav, sounds, overlays
-│  ├─ store/                      # zustand stores + mutable runtime state
-│  │  ├─ useStore.ts              # central store (playerMode, intro, settings…)
-│  │  ├─ transportState.ts        # vehicle/walker poses, active plane
-│  │  ├─ autoPilot.ts             # vehicle auto-land flags after bailing out
-│  │  ├─ walkState.ts             # walk inputs, HUD + grounded/animation flags
-│  │  ├─ driveState.ts            # car engine/RPM/gear for the speedometer
-│  │  └─ minimapState.ts          # live player position for the minimap
-│  ├─ utils/                      # assetUrl, weather, timeOfDay, geo, IK, sounds…
-│  └─ hooks/
-└─ vite.config.ts                 # Vite base configured for the Pages subpath
+```bash
+git clone https://github.com/kulraj025/findu.git
+cd findu
 ```
 
-## 🛠 Stack
-
-- **React 19 + TypeScript** on **Vite**
-- **@react-three/fiber · drei · rapier** — Three.js scene + physics
-- **zustand** — state, **Tailwind CSS 4** — UI overlays
-- Deployed to **GitHub Pages** by GitHub Actions on every push to `main`
-
-## 🚀 Run locally
+### 2. Install Dependencies
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
 ```
 
-`npm run build` (type-check + production build) and `npm run lint` are wired in.
+### 3. Configure Environment
 
-## ☁️ Deploy
+Copy `.env.example` to `.env` and fill in your values:
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, which builds and deploys
-to GitHub Pages automatically:
+```bash
+cp .env.example .env
+```
 
-**https://jeevannar16-web.github.io/Nepal-3d-portfolio/**
+Edit `.env` with your settings:
 
-> If you don't see the latest changes, hard-refresh (**Ctrl+Shift+R** /
-> **Cmd+Shift+R**) or open the site in a private window — the browser caches the
-> previous build.
+```env
+PORT=3100
+PUBLIC_URL=http://localhost:3100
 
-## 🎨 Customise
+DB_PATH=:memory:              # Use in-memory PGlite for local development
+# For production, set DATABASE_URL instead:
+# DATABASE_URL=postgresql://user:password@host:5432/findu
 
-- **Portfolio content** — everything (zones, about, skills, projects, contact,
-  story, landmark layout) lives in `src/data.ts` and `public/data/portfolio.json`.
-  Edit the file, push, done.
-- **Driving / feel** — handling constants (`MAX_SPEED`, `THROTTLE_ACCEL`,
-  `TURN_RATE`, `LATERAL_GRIP`, `CRUISE_ALT`, jump/gravity terms, …) sit at the top
-  of each controller as named constants, ready to tune.
-- **Models** — drop a `.glb` into `public/models/` and reference it in a
-  controller; landmark models are pointed to by `modelPath` in `src/data.ts`.
-- **Animation** — the soldier's clips are retargeted onto the avatar automatically
-  (`src/utils/retargetAnimations.ts`); locomotion is cross-faded and speed-matched.
+JWT_SECRET=change-me-to-a-long-random-string-32-chars-min
+MOCK_SSO=false                # Must be false in production
+
+STORAGE_DRIVER=blob
+BLOB_READ_WRITE_TOKEN=your-vercel-blob-token
+BLOB_BUCKET_NAME=findu-uploads
+
+CRON_SECRET=your-cron-secret
+
+GOOGLE_CLIENT_ID=your-google-client-id
+GOOGLE_CLIENT_SECRET=your-google-client-secret
+GOOGLE_REDIRECT_URI=http://localhost:3100/api/auth/google/callback
+GOOGLE_ALLOWED_DOMAINS=deu.ac.kr
+GOOGLE_ALLOW_ANY_DOMAIN=false
+
+EMAIL_PROVIDER=brevo          # or resend
+BREVO_API_KEY=your-brevo-api-key
+EMAIL_FROM=findu@your-domain.edu
+EMAIL_FROM_NAME=FindU
+```
+
+> **Important:** `MOCK_SSO=true` is **refused** on deployed instances. Always set `MOCK_SSO=false` in production.
+
+### 4. Run the Application
+
+```bash
+# Development (in-memory database)
+npm start
+
+# Production build
+npm run build
+npm start
+```
+
+The application will be available at `http://localhost:3100`.
+
+### 5. Run Tests
+
+```bash
+npm test
+```
 
 ---
 
-<p align="center">
-  <sub>Built with 💜 in Kathmandu · <a href="https://jeevannar16-web.github.io/Nepal-3d-portfolio/">visit the valley</a></sub>
-</p>
+## Project Structure
+
+```
+findu/
+├── public/                 # Frontend (HTML, CSS, JavaScript — self-contained SPA)
+│   ├── index.html          # Main application shell
+│   ├── app.js              # Frontend application logic
+│   ├── style.css           # All styling
+│   └── logo.svg            # Application logo
+├── server/                 # Backend (Express.js)
+│   ├── index.js            # Application entry point, middleware, CSP
+│   ├── config.js           # Environment configuration
+│   ├── db.js               # Database layer (PostgreSQL/PGlite)
+│   ├── auth.js             | Authentication (Google OAuth, sessions)
+│   ├── itemCreate.js       # Report validation and creation
+│   ├── services.js         # Shared business logic (visibility, matching, notifications)
+│   ├── upload.js           # Photo upload and moderation
+│   ├── email.js            # Email delivery (Resend/Brevo)
+│   ├── audit.js            # Audit logging
+│   ├── rateLimit.js        # Rate limiting
+│   ├── util.js             # Utility functions
+│   ├── migrate.js          # Migration runner
+│   └── routes/
+│       ├── admin.js        # Admin routes (items, settings, users, audit)
+│       ├── admin/          # Admin sub-routes
+│       ├── claims.js       # Claim and handover routes
+│       ├── guest.js        # Guest report/claim routes
+│       ├── items.js        # Item CRUD routes
+│       ├── notifications.js # Notification routes
+│       └── public.js       # Public browse routes
+├── migrations/             # Database migrations
+│   ├── 001_initial.sql
+│   ├── 002_rate_limits.sql
+│   └── 003_admin_desk.sql
+├── scripts/                # Utility scripts
+├── tests/                  # Test suites
+├── tests/                  # Test suites
+├── .env.example            # Environment variable template
+├── vercel.json             # Vercel deployment configuration
+└── README.md               # This file
+```
+
+---
+
+## API Reference
+
+All cookie-authenticated writes require `X-Requested-With: FindU` header. Authenticated routes accept `Authorization: Bearer <token>`.
+
+### Authentication
+
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| `POST` | `/api/auth/login` | Public | Sign in with university email |
+| `GET` | `/api/auth/providers` | Public | Available authentication providers |
+| `GET` | `/api/auth/google` | Public | Google OAuth redirect |
+| `GET` | `/api/auth/google/callback` | Public | Google OAuth callback |
+| `GET` | `/api/auth/me` | Signed in | Get current user |
+| `POST` | `/api/auth/logout` | Signed in | Sign out and revoke session |
+
+### Public Browsing
+
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| `GET` | `/api/public/items` | Public | Browse active Lost/Found items |
+| `GET` | `/api/public/items/:id` | Public | View public item details |
+| `GET` | `/api/public/returns` | Public | View verified returned items |
+| `GET` | `/api/public/settings` | Public | Public settings (desk location, hours, contact, notice) |
+
+### Reports & Claims (Authenticated)
+
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| `POST` | `/api/items` | Signed in | Report lost/found item |
+| `PUT` | `/api/items/:id` | Signed in (owner) | Edit own report |
+| `DELETE` | `/api/items/:id` | Signed in (owner) | Delete own report (if no claims) |
+| `POST` | `/api/items/:id/claims` | Signed in | Submit claim with verification answer |
+| `GET` | `/api/claims` | Signed in | View own claims (student) or all claims (staff/admin) |
+| `POST` | `/api/claims/:id/decision` | Staff, Admin | Approve or reject claim |
+| `POST` | `/api/claims/:id/handover` | Staff, Admin | Record handover |
+
+### Admin Operations
+
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| `GET` | `/api/admin/items` | Staff, Admin | List items for moderation |
+| `POST` | `/api/items/:id/verify` | Staff, Admin | Verify and publish pending report |
+| `POST` | `/api/items/:id/hide` | Admin | Hide item from public |
+| `POST` | `/api/items/:id/archive` | Admin | Archive item |
+| `GET` | `/api/admin/users` | Admin | List users |
+| `POST` | `/api/admin/users/:id/role` | Admin | Change user role |
+| `GET` | `/api/admin/settings` | Staff, Admin | Get settings |
+| `PUT` | `/api/admin/settings` | Admin | Update settings |
+| `GET` | `/api/admin/audit` | Staff, Admin | View audit log |
+| `GET` | `/api/admin/handovers` | Admin | List handovers |
+| `POST` | `/api/admin/handovers/:id/approve` | Admin | Approve pending handover |
+
+---
+
+## User Roles & Permissions
+
+| Role | Can Report | Can Claim | Can Approve Claims | Can Record Handover | Can Archive | Can Manage Users | Can Change Settings |
+|------|-----------|-----------|-------------------|-------------------|-------------|------------------|-------------------|
+| **Student** | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **Staff** | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
+| **Admin** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+---
+
+## Workflow Guide
+
+### For Students (Owners & Finders)
+
+1. **Report a Lost Item:** Sign in → Click "Report Lost" → Fill in category, title, location, date → Submit
+2. **Post a Found Item:** Sign in → Click "Report Found" → Fill in category, title, location, date, verification question, and answer → Submit
+3. **Claim a Found Item:** Browse found items → Click on an item → Enter your ownership answer → Submit claim
+4. **Check Claim Status:** Go to "My Reports" → View claim status (Pending, Approved, Rejected)
+
+### For Staff (Desk)
+
+1. **Review Claims:** Sign in → Go to Staff Desk → Claims tab → Review pending claims
+2. **Approve/Reject:** Compare claimant answer with expected answer → Click Approve (with override reason if mismatch) or Reject (with reason)
+3. **Record Handover:** Go to Handovers tab → Click "Record Handover" for approved claims
+
+### For Admin
+
+1. **Approve Handovers:** Go to Admin Panel → Handovers → Review pending handovers → Click Approve
+2. **Manage Users:** Go to Admin Panel → Users → Change roles if needed
+3. **Configure Settings:** Go to Admin Panel → Settings → Update desk location, hours, contact, handover policy
+4. **View Audit Log:** Go to Admin Panel → Audit → View all moderation actions
+
+---
+
+## Configuration
+
+### Environment Variables
+
+| Variable | Required | Default | Description |
+|----------|----------|---------|-------------|
+| `DATABASE_URL` | Production only | — | PostgreSQL connection string |
+| `JWT_SECRET` | Production | Random | Session signing secret (32+ chars) |
+| `BLOB_READ_WRITE_TOKEN` | Production | — | Vercel Blob storage token |
+| `CRON_SECRET` | Production | — | Cron job authentication |
+| `PUBLIC_URL` | Production | — | Canonical HTTPS origin |
+| `GOOGLE_CLIENT_ID` | Production | — | Google OAuth client ID |
+| `GOOGLE_CLIENT_SECRET` | Production | — | Google OAuth client secret |
+| `GOOGLE_REDIRECT_URI` | Production | `http://localhost:3100/api/auth/google/callback` | OAuth callback URL |
+| `GOOGLE_ALLOWED_DOMAINS` | Production | — | Comma-separated approved domains |
+| `EMAIL_PROVIDER` | — | `brevo` | `brevo` or `resend` |
+| `BREVO_API_KEY` / `RESEND_API_KEY` | — | — | Email provider API key |
+| `EMAIL_FROM` | — | — | Sender email address |
+| `STORAGE_DRIVER` | Production | `blob` | Must be `blob` in production |
+| `MOCK_SSO` | — | `false` (production) | Must be `false` in production |
+| `RETENTION_ENABLED` | — | `false` | Enable archive cron job |
+| `HOLDING_DAYS` | — | `30` | Days before items archive |
+
+---
+
+## Security & Privacy
+
+### Data Protection
+
+- **Session cookies:** HttpOnly, SameSite=Lax (Secure in production), 8-hour expiry
+- **Session rotation:** Logout increments session version, invalidating all existing cookies
+- **CSRF protection:** Cookie-authenticated writes require `X-Requested-With: FindU` header
+- **Google OAuth:** Authorization Code flow with `state` parameter for CSRF protection
+- **Mock sign-in:** Refused in production (`MOCK_SSO=true` is rejected)
+
+### Data Privacy
+
+- **Reporter identity:** Masked to unrelated users (shows `User #X` or masked email)
+- **Claimant answers:** Never published publicly; visible only to staff during review
+- **Staff notes:** Never exposed publicly
+- **Guest links:** 43-character random tokens stored as SHA-256 hashes; revocable at any time
+- **Verification codes:** 6-digit codes, expire after 30 minutes, cleared after 5 failed attempts
+- **Audit logging:** All moderation actions recorded with actor, timestamp, and reason
+
+---
+
+## Testing
+
+```bash
+# Run all tests
+npm test
+
+# Run specific test file
+node --test tests/api.test.js
+node --test tests/preview-workflow.test.js
+```
+
+**Test Coverage:**
+- Authentication and session management
+- Public browsing and item visibility
+- Claim submission, approval, and rejection
+- Handover recording and approval
+- Settings management
+- User role management
+- Audit logging
+- File upload validation
+- Rate limiting
+- CSP and security headers
+
+---
+
+## Deployment
+
+### Vercel (Recommended)
+
+1. Connect your GitHub repository to Vercel
+2. Add environment variables in Vercel Project Settings
+3. Deploy on push to `main`
+
+**Required Environment Variables in Vercel:**
+- `DATABASE_URL`
+- `JWT_SECRET` (32+ characters)
+- `BLOB_READ_WRITE_TOKEN`
+- `CRON_SECRET`
+- `PUBLIC_URL` (HTTPS origin)
+- `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`
+- `GOOGLE_REDIRECT_URI` (must match `PUBLIC_URL/api/auth/google/callback`)
+- `GOOGLE_ALLOWED_DOMAINS`
+- `STORAGE_DRIVER=blob`
+- `GOOGLE_ALLOW_ANY_DOMAIN=false`
+- `MOCK_SSO=false`
+- `EMAIL_DEV_MODE=false`
+- `EMAIL_PROVIDER` (brevo or resend)
+- `BREVO_API_KEY` or `RESEND_API_KEY`
+- `EMAIL_FROM`
+
+---
+
+## Requirements Specification
+
+This project follows a Requirements Engineering course structure:
+
+| Document Section | Content | Status |
+|------------------|---------|--------|
+| **Section 1** | Introduction & Problem Statement | ✅ Defined |
+| **Section 2** | Strategic Foundation (Vision, Scope, Business Objectives) | ✅ Defined |
+| **Section 3** | Stakeholders & Decisions | ✅ Defined |
+| **Section 4** | Usage & Events (Use Cases UC1–UC7) | ✅ Defined |
+| **Section 5** | Data & Quality (Data Dictionary, CRUD, Quality Attributes) | ✅ Defined |
+| **Section 6** | Analysis, Prototype & Priority | ✅ Defined |
+| **Section 7** | Specification: Rules & Glossary | ✅ Defined |
+| **Section 8** | Requirements Verification & Validation | ✅ Planned tests defined |
+| **Section 9** | Configuration Management & Baselines | ✅ Defined |
+
+**Key Business Rules:**
+- **BR-1:** Eligible unclaimed found-item records are archived after 30 days
+- **BR-2:** An item shall be handed over only after staff approve ownership
+- **BR-3:** Private contact and claim evidence restricted to authorized staff
+- **BR-4:** Only staff may record a handover
+
+---
+
+## Known Limitations
+
+- **Email delivery:** Optional for reports; required for guest claims. Without a provider, guest claims are refused.
+- **Matching:** Simple category, location, and date comparison (no ML-based matching)
+- **Search:** LIKE-based queries; suitable for thousands of items, not millions
+- **Database:** SQLite-compatible (PGlite) for local development; PostgreSQL required for production
+- **Rate limiting:** Process-local counter; multi-instance deployments should use shared store
+- **Backup:** No automated backup system configured; database and blob storage should be backed up separately
+
+---
+
+## Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/your-feature`)
+3. Commit your changes (`git commit -m 'Add some feature'`)
+4. Push to the branch (`git push origin feature/your-feature`)
+5. Open a Pull Request
+
+Please ensure:
+- All tests pass (`npm test`)
+- Code follows existing style conventions
+- New features include corresponding tests
+- Documentation is updated for user-facing changes
+
+---
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+3D models, textures, sounds and other third-party assets in `public/` may carry their own licenses and attributions; they are not covered by the MIT License unless stated otherwise.
+
+---
+
+## Support
+
+For issues, feature requests, or questions, please open an issue on GitHub or contact the project maintainer.
+
+---
+
+*FindU — Campus Lost & Found. Lost on Campus, Found with FindU.*
