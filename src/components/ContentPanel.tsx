@@ -198,12 +198,6 @@ export default function ContentPanel(): JSX.Element | null {
                   rel="noreferrer"
                   className="rounded-xl bg-white/5 p-4 text-center transition hover:bg-white/10"
                 >
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                    GitHub Org
-                  </div>
-                  <div className="mt-1 truncate text-sm font-bold text-amber-300">
-                    jeevannar16-web
-                  </div>
                 </a>
                 <a
                   href={zone.contact.leetcode}
