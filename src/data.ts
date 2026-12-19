@@ -111,7 +111,7 @@ Today I study at Shivapuri College in Maharajgunj, Kathmandu — a community cam
     contact: {
       email: 'jeevannar16@gmail.com',
       github: 'https://github.com/jeevannar16-web',
-      linkedin: 'https://github.com/Abyssal-oath',  // As requested
+      linkedin: 'https://github.com/jeevannar16-web',
       leetcode: 'https://leetcode.com/u/jeevannar16-web',
     },
   },
