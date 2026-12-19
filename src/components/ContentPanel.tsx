@@ -193,7 +193,7 @@ export default function ContentPanel(): JSX.Element | null {
                   </div>
                 </a>
                 <a
-                  href={zone.contact.linkedin ?? "https://github.com/Abyssal-oath"}
+                  href={zone.contact.linkedin ?? "https://github.com/jeevannar16-web"}
                   target="_blank"
                   rel="noreferrer"
                   className="rounded-xl bg-white/5 p-4 text-center transition hover:bg-white/10"
