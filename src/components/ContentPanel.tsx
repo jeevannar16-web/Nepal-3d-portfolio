@@ -202,7 +202,7 @@ export default function ContentPanel(): JSX.Element | null {
                     GitHub Org
                   </div>
                   <div className="mt-1 truncate text-sm font-bold text-amber-300">
-                    Abyssal-oath
+                    jeevannar16-web
                   </div>
                 </a>
                 <a
